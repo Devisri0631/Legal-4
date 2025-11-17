@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generate professional legal notices in minutes. Create legally compliant notices for your business with our easy-to-use generator.">
+    <title>Legal Notice Generator | Professional Legal Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a3a5f;
+            --secondary-color: #2c5aa0;
+            --accent-color: #d9534f;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        .logo span {
+            color: var(--accent-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent-color);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,0 L1000,0 L1000,100 L0,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            position: relative;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .btn:hover {
+            background-color: #c9302c;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+        
+        .btn-payment {
+            background-color: var(--success-color);
+            width: 100%;
+            padding: 1.2rem;
+            font-size: 1.2rem;
+        }
+        
+        .btn-payment:hover {
+            background-color: #218838;
+        }
+        
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: #6c757d;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .form-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            transition: transform 0.3s;
+        }
+        
+        .form-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .form-group {
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ced4da;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(44, 90, 160, 0.25);
+            outline: none;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+        
+        .form-col {
+            flex: 1;
+            padding: 0 10px;
+            min-width: 250px;
+        }
+        
+        .preview-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+            transition: transform 0.3s;
+        }
+        
+        .preview-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .preview-content {
+            border: 1px solid #e9ecef;
+            padding: 2.5rem;
+            min-height: 500px;
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.8;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+        
+        .action-buttons .btn {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 3.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1.2rem;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+        
+        .feature-card p {
+            color: #6c757d;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 4rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-column h3::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+        
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+        
+        .progress-bar::before {
+            content: "";
+            position: absolute;
+            top: 15px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: #e9ecef;
+            z-index: 1;
+        }
+        
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-number {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s;
+        }
+        
+        .step-active .step-number {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .step-completed .step-number {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+            font-weight: 500;
+        }
+        
+        .step-active .step-label {
+            color: var(--secondary-color);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background-color: var(--success-color);
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transform: translateX(150%);
+            transition: transform 0.4s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .payment-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+            display: none;
+        }
+        
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .payment-method {
+            flex: 1;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-method:hover {
+            border-color: var(--secondary-color);
+        }
+        
+        .payment-method.active {
+            border-color: var(--secondary-color);
+            background-color: #f0f7ff;
+        }
+        
+        .payment-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+        
+        .payment-details {
+            margin-bottom: 2rem;
+        }
+        
+        .payment-summary {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-top: 1px solid #dee2e6;
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .payment-success {
+            text-align: center;
+            padding: 3rem;
+            display: none;
+        }
+        
+        .success-icon {
+            font-size: 5rem;
+            color: var(--success-color);
+            margin-bottom: 2rem;
+        }
+        
+        /* New styles for improvements */
+        .error-message {
+            color: var(--accent-color);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+        
+        .form-control.error {
+            border-color: var(--accent-color);
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .back-btn {
+            background-color: #6c757d;
+            margin-right: 1rem;
+        }
+        
+        .back-btn:hover {
+            background-color: #5a6268;
+        }
+        
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            margin-left: 5px;
+            color: var(--secondary-color);
+        }
+        
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: var(--dark-color);
+            color: #fff;
+            text-align: center;
+            border-radius: var(--border-radius);
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9rem;
+            font-weight: normal;
+        }
+        
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        .tooltip .tooltiptext::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: var(--dark-color) transparent transparent transparent;
+        }
+        
+        .pricing-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+        
+        .pricing-card.featured {
+            border: 2px solid var(--secondary-color);
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.featured::before {
+            content: "Most Popular";
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .pricing-header {
+            margin-bottom: 2rem;
+        }
+        
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 1rem 0;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        
+        .pricing-features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .pricing-features li i {
+            color: var(--success-color);
+            margin-right: 10px;
+        }
+        
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+        
+        .testimonial-info h4 {
+            margin-bottom: 0.2rem;
+        }
+        
+        .testimonial-info p {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 500px;
+        }
+        
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+        
+        .faq-toggle {
+            transition: transform 0.3s;
+        }
+
+        /* Contact Support Section Styles */
+        .contact-support {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            margin: 2rem auto;
+            text-align: center;
+            max-width: 1000px;
+        }
+        
+        .contact-support h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 2.2rem;
+        }
+        
+        .contact-support .subtitle {
+            color: #6c757d;
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .support-features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .support-feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 200px;
+        }
+        
+        .support-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .support-feature h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .support-feature p {
+            color: #6c757d;
+            text-align: center;
+        }
+        
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #dee2e6, transparent);
+            margin: 2.5rem 0;
+        }
+        
+        .contact-email {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-email h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .email-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-decoration: none;
+            margin: 1rem 0;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--border-radius);
+            transition: all 0.3s;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .email-link:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .response-time {
+            color: #6c757d;
+            font-style: italic;
+            margin-top: 1rem;
+        }
+        
+        /* Address section styles */
+        .address-section {
+           margin-top: -30px;
+            padding-top: 2rem;
+        
+        }
+        
+        .address-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+        }
+        
+        .address-type {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .address-option {
+            flex: 1;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .address-option:hover {
+            border-color: var(--secondary-color);
+        }
+        
+        .address-option.active {
+            border-color: var(--secondary-color);
+            background-color: #f0f7ff;
+        }
+        
+        .address-option i {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .address-fields {
+            display: none;
+        }
+        
+        .address-fields.active {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .form-col {
+                flex: 100%;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .progress-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+            }
+            
+            .progress-bar::before {
+                display: none;
+            }
+            
+            .payment-methods {
+                flex-direction: column;
+            }
+            
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+            
+            .support-features {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .address-type {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gavel"></i>
+                    Legal<span>Notice</span>Generator
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#generator">Generator</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Generate Professional Legal Notices in Minutes</h1>
+            <p>Create legally compliant notices for your business with our easy-to-use generator. Save time and ensure accuracy with our templates.</p>
+            <a href="#generator" class="btn">Generate Notice Now</a>
+            <a href="#features" class="btn btn-secondary">Learn More</a>
+        </div>
+    </section>
+
+    <section class="section" id="generator">
+        <div class="container">
+            <div class="section-title">
+                <h2>Legal Notice Generator</h2>
+                <p>Fill in the details below to create your customized legal notice</p>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-step step-active">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Your Details</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Notice Details</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Review & Pay</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Download</div>
+                </div>
+            </div>
+            
+            <div class="form-container">
+                <form id="legalNoticeForm">
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="fullName"><i class="fas fa-user"></i> Your Full Name</label>
+                                <input type="text" id="fullName" class="form-control" placeholder="e.g., Devi sri" required>
+                                <div class="error-message" id="fullNameError">Please enter your full name</div>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                                <input type="email" id="email" class="form-control" placeholder="your.email@example.com" required>
+                                <div class="error-message" id="emailError">Please enter a valid email address</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="e.g., 9876543210" required>
+                                <div class="error-message" id="phoneError">Please enter a valid phone number</div>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="noticeType"><i class="fas fa-file-contract"></i> Select Type of Legal Notice</label>
+                                <select id="noticeType" class="form-control" required>
+                                   <option value="">-- Choose Your Notice Type --</option>
+                                   <option value="refund">Refund/Consumer Complaint</option>
+                                   <option value="cheque_bounce">Cheque Bounce (Section 138 NI Act)</option>
+                                   <option value="tenant">Tenant Eviction/Rental Dispute</option>
+                                   <option value="salary">Salary Dispute/Employment Grievance</option>
+                                   <option value="defamation">Defamation/Harassment</option>
+                                   <option value="property">Property Dispute</option>
+                                   <option value="loan">Loan Recovery</option>
+                                   <option value="business">Business Contract Dispute</option>
+                                   <option value="others">Other (Please describe below)</option>
+                                </select>
+                                <div class="error-message" id="noticeTypeError">Please select a notice type</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Address Section -->
+                    <div class="address-section">
+                
+
+                         <div class="form-group">
+                                <label for="addressLine1"><i class="fas fa-road"></i> Address</label>
+                                <input type="text" id="addressLine1" class="form-control" placeholder="House/Flat No., Building Name" required>
+                                <div class="error-message" id="addressLine1Error">Please enter address line 1</div>
+                            </div>
+                        
+                  
+                        <!-- Same Address Fields -->
+                        <div class="address-fields active" id="sameAddressFields">
+                            
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <div class="form-group">
+                                        <label for="city"><i class="fas fa-city"></i> City</label>
+                                        <input type="text" id="city" class="form-control" placeholder="e.g., Hyderabad" required>
+                                        <div class="error-message" id="cityError">Please enter your city</div>
+                                    </div>
+                                </div>
+                                <div class="form-col">
+                                    <div class="form-group">
+                                        <label for="state"><i class="fas fa-landmark"></i> State</label>
+                                        <input type="text" id="state" class="form-control" placeholder="e.g., Telangana" required>
+                                        <div class="error-message" id="stateError">Please enter your state</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <div class="form-group">
+                                        <label for="pincode"><i class="fas fa-mail-bulk"></i> PIN Code</label>
+                                        <input type="text" id="pincode" class="form-control" placeholder="e.g., 500001" required>
+                                        <div class="error-message" id="pincodeError">Please enter a valid PIN code</div>
+                                    </div>
+                                </div>
+                                <div class="form-col">
+                                    <div class="form-group">
+                                        <label for="country"><i class="fas fa-globe"></i> Country</label>
+                                        <input type="text" id="country" class="form-control" placeholder="e.g., India" required>
+                                        <div class="error-message" id="countryError">Please enter your country</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                      <div class="form-group">
+                        <label for="issueDescription"><i class="fas fa-comment-alt"></i> Briefly Describe Your Issue (What happened? What do you want?)</label>
+                        <textarea id="issueDescription" class="form-control" rows="4" placeholder="e.g., 'I bought a laptop from XYZ store on 1/1/2024. It stopped working after 1 month. I want a full refund of ₹50,000.'" required></textarea>
+                        <div class="error-message" id="issueDescriptionError">Please describe your issue</div>
+                       </div>
+                    
+                    <button type="button" class="btn btn-payment" id="proceedToPayment">
+                        <i class="fas fa-lock"></i> Proceed to Payment & Advocate Review (₹499)
+                    </button>
+                </form>
+            </div>
+            
+            <div class="payment-container" id="paymentContainer">
+                <h3><i class="fas fa-credit-card"></i> Payment Details</h3>
+                
+                <div class="payment-summary">
+                    <div class="summary-item">
+                        <span>Service:</span>
+                        <span>Legal Notice Generation</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Advocate Review:</span>
+                        <span>Included</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Template Access:</span>
+                        <span>Included</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total Amount:</span>
+                        <span>₹499</span>
+                    </div>
+                </div>
+                
+                <div class="payment-methods">
+                    <div class="payment-method active" data-method="card">
+                        <div class="payment-icon">
+                            <i class="far fa-credit-card"></i>
+                        </div>
+                        <h4>Credit/Debit Card</h4>
+                        <p>Pay securely with your card</p>
+                    </div>
+                    <div class="payment-method" data-method="upi">
+                        <div class="payment-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h4>UPI</h4>
+                        <p>Pay using any UPI app</p>
+                    </div>
+                    <div class="payment-method" data-method="netbanking">
+                        <div class="payment-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <h4>Net Banking</h4>
+                        <p>Pay using your bank account</p>
+                    </div>
+                </div>
+                
+                <div class="payment-details" id="cardDetails">
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" class="form-control" placeholder="1234 5678 9012 3456">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="expiryDate">Expiry Date</label>
+                                <input type="text" id="expiryDate" class="form-control" placeholder="MM/YY">
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" class="form-control" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardName">Name on Card</label>
+                        <input type="text" id="cardName" class="form-control" placeholder="John Doe">
+                    </div>
+                </div>
+                
+                <div class="payment-details" id="upiDetails" style="display: none;">
+                    <div class="form-group">
+                        <label for="upiId">UPI ID</label>
+                        <input type="text" id="upiId" class="form-control" placeholder="yourname@upi">
+                    </div>
+                    <p style="text-align: center; margin-top: 1rem;">You will be redirected to your UPI app for payment</p>
+                </div>
+                
+                <div class="payment-details" id="netbankingDetails" style="display: none;">
+                    <div class="form-group">
+                        <label for="bankSelect">Select Bank</label>
+                        <select id="bankSelect" class="form-control">
+                            <option value="">-- Select Your Bank --</option>
+                            <option value="sbi">State Bank of India</option>
+                            <option value="hdfc">HDFC Bank</option>
+                            <option value="icici">ICICI Bank</option>
+                            <option value="axis">Axis Bank</option>
+                            <option value="pnb">Punjab National Bank</option>
+                        </select>
+                    </div>
+                    <p style="text-align: center; margin-top: 1rem;">You will be redirected to your bank's portal for payment</p>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn back-btn" id="backToForm">
+                        <i class="fas fa-arrow-left"></i> Back to Form
+                    </button>
+                    <button class="btn btn-payment" id="makePayment">
+                        <i class="fas fa-lock"></i> Pay Now ₹499
+                    </button>
+                </div>
+            </div>
+            
+            <div class="payment-success" id="paymentSuccess">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Payment Successful!</h3>
+                <p>Your legal notice is being prepared by our advocates and will be delivered to your email within 24 hours.</p>
+                <p>You can also download it from your account dashboard.</p>
+                <div class="action-buttons">
+                    <a href="#generator" class="btn">Create Another Notice</a>
+                    <a href="#" class="btn btn-secondary">Go to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Use Our Legal Notice Generator</h2>
+                <p>Save time and ensure legal compliance with our powerful tool</p>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h3>Legally Compliant</h3>
+                    <p>Our templates are created by legal experts to ensure compliance with relevant laws.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Save Time</h3>
+                    <p>Generate professional legal notices in minutes instead of hours of research and drafting.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-briefcase"></i></div>
+                    <h3>Professional Format</h3>
+                    <p>Create notices with proper formatting that look professional and credible.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Secure & Private</h3>
+                    <p>Your data is secure and never stored on our servers without your permission.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-file-download"></i></div>
+                    <h3>Multiple Formats</h3>
+                    <p>Download your notices in PDF, Word, or plain text formats for your convenience.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <h3>Cost Effective</h3>
+                    <p>Save hundreds of dollars on legal fees by generating notices yourself.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>Simple, Transparent Pricing</h2>
+                <p>Choose the plan that works best for your needs</p>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>Basic</h3>
+                            <div class="pricing-price">₹299</div>
+                            <p>One-time payment</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> 1 Legal Notice</li>
+                            <li><i class="fas fa-check"></i> Standard Templates</li>
+                            <li><i class="fas fa-check"></i> PDF Download</li>
+                            <li><i class="fas fa-times"></i> Advocate Review</li>
+                            <li><i class="fas fa-times"></i> Priority Support</li>
+                        </ul>
+                        <a href="#generator" class="btn">Get Started</a>
+                    </div>
+                </div>
+                
+                <div class="form-col">
+                    <div class="pricing-card featured">
+                        <div class="pricing-header">
+                            <h3>Professional</h3>
+                            <div class="pricing-price">₹499</div>
+                            <p>One-time payment</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> 1 Legal Notice</li>
+                            <li><i class="fas fa-check"></i> All Templates</li>
+                            <li><i class="fas fa-check"></i> Multiple Formats</li>
+                            <li><i class="fas fa-check"></i> Advocate Review</li>
+                            <li><i class="fas fa-check"></i> Priority Support</li>
+                        </ul>
+                        <a href="#generator" class="btn">Get Started</a>
+                    </div>
+                </div>
+                
+                <div class="form-col">
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>Business</h3>
+                            <div class="pricing-price">₹999</div>
+                            <p>One-time payment</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> 3 Legal Notices</li>
+                            <li><i class="fas fa-check"></i> All Templates</li>
+                            <li><i class="fas fa-check"></i> Multiple Formats</li>
+                            <li><i class="fas fa-check"></i> Advocate Review</li>
+                            <li><i class="fas fa-check"></i> Priority Support</li>
+                        </ul>
+                        <a href="#generator" class="btn">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Customers Say</h2>
+                <p>Thousands of satisfied customers trust our legal notice generator</p>
+            </div>
+            
+            <div class="testimonials">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "I needed to send a legal notice to my tenant who hadn't paid rent for 3 months. This service made it so easy and saved me hundreds in lawyer fees. The notice was professional and effective!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">RK</div>
+                        <div class="testimonial-info">
+                            <h4>Rajesh Kumar</h4>
+                            <p>Property Owner</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "As a small business owner, I can't afford expensive legal services. This platform helped me send a professional notice to a supplier who delivered defective products. Problem solved in days!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">PS</div>
+                        <div class="testimonial-info">
+                            <h4>Priya Sharma</h4>
+                            <p>Small Business Owner</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "The cheque bounce notice I generated through this service was exactly what I needed. The advocate review gave me confidence that it was legally sound. Highly recommended!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AM</div>
+                        <div class="testimonial-info">
+                            <h4>Amit Mishra</h4>
+                            <p>Freelancer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Find answers to common questions about our service</p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What is a legal notice?
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        A legal notice is a formal communication sent by one party to another, typically to resolve a dispute before taking legal action. It outlines the grievances, demands, and a timeframe for resolution.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How long does it take to generate a legal notice?
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        With our generator, you can create a draft legal notice in just 5-10 minutes. If you opt for advocate review, the finalized notice will be delivered to your email within 24 hours.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Is the legal notice legally valid?
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, our templates are created by legal experts and comply with Indian laws. However, for complex cases, we recommend consulting with a lawyer directly.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can I modify the notice after generation?
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, you can download the notice in editable formats (Word document) and make modifications as needed before sending it.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What if I need help with my specific case?
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        For complex cases or personalized legal advice, we offer connections to experienced lawyers through our partner network at additional charges.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Need Assistance Section -->
+    <section class="section" id="assistance">
+        <div class="container">
+            <div class="contact-support">
+                <h2>Need Assistance? Contact Our Experts!</h2>
+                <p class="subtitle">Our dedicated support team is available to help you with any questions about our service or your legal notice requirements. We're committed to your success.</p>
+                
+                <div class="support-features">
+                    <div class="support-feature">
+                        <div class="support-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>Call Support Team</h3>
+                        <p>Direct phone support for immediate assistance</p>
+                    </div>
+                    
+                    <div class="support-feature">
+                        <div class="support-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>After Sale Support</h3>
+                        <p>Continued assistance after your purchase</p>
+                    </div>
+                    
+                    <div class="support-feature">
+                        <div class="support-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h3>Call Support Team</h3>
+                        <p>Additional contact options for your convenience</p>
+                    </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="contact-email">
+                    <h3>Email Support</h3>
+                    <p>Prefer to email us? Reach out to our support team directly:</p>
+                    <a href="mailto:info@treffersourcetechnologies.com" class="email-link">
+                        <i class="fas fa-envelope"></i>
+                         info@treffersourcetechnologies.com
+                    </a>
+                    <p class="response-time">We aim to respond to all inquiries within 24 business hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>LegalNoticeGenerator</h3>
+                    <p>Creating professional legal documents made simple and accessible for everyone.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#generator">Generator</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#assistance">Assistance</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@treffersourcetechnologies.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Manjera majestic Kukatpally, Hyderabad, Telangana</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 LegalNoticeGenerator. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i> Your legal notice has been generated successfully!
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('legalNoticeForm');
+            const paymentContainer = document.getElementById('paymentContainer');
+            const paymentSuccess = document.getElementById('paymentSuccess');
+            const proceedToPaymentBtn = document.getElementById('proceedToPayment');
+            const makePaymentBtn = document.getElementById('makePayment');
+            const backToFormBtn = document.getElementById('backToForm');
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            const progressSteps = document.querySelectorAll('.progress-step');
+            const faqItems = document.querySelectorAll('.faq-item');
+            const addressOptions = document.querySelectorAll('.address-option');
+            const sameAddressFields = document.getElementById('sameAddressFields');
+            const differentAddressFields = document.getElementById('differentAddressFields');
+            
+            let currentPaymentMethod = 'card';
+            let currentAddressType = 'same';
+            
+            // Address type selection
+            addressOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    addressOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    currentAddressType = this.getAttribute('data-type');
+                    
+                    // Show corresponding address fields
+                    sameAddressFields.classList.remove('active');
+                    differentAddressFields.classList.remove('active');
+                    
+                    if (currentAddressType === 'same') {
+                        sameAddressFields.classList.add('active');
+                    } else {
+                        differentAddressFields.classList.add('active');
+                    }
+                });
+            });
+            
+            // Form validation
+            function validateForm() {
+                let isValid = true;
+                
+                // Basic form validation
+                const fullName = document.getElementById('fullName');
+                const fullNameError = document.getElementById('fullNameError');
+                if (!fullName.value.trim()) {
+                    fullName.classList.add('error');
+                    fullNameError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    fullName.classList.remove('error');
+                    fullNameError.style.display = 'none';
+                }
+                
+                const email = document.getElementById('email');
+                const emailError = document.getElementById('emailError');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!email.value.trim() || !emailRegex.test(email.value)) {
+                    email.classList.add('error');
+                    emailError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    email.classList.remove('error');
+                    emailError.style.display = 'none';
+                }
+                
+                const phone = document.getElementById('phone');
+                const phoneError = document.getElementById('phoneError');
+                const phoneRegex = /^\d{10}$/;
+                if (!phone.value.trim() || !phoneRegex.test(phone.value)) {
+                    phone.classList.add('error');
+                    phoneError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    phone.classList.remove('error');
+                    phoneError.style.display = 'none';
+                }
+                
+                const noticeType = document.getElementById('noticeType');
+                const noticeTypeError = document.getElementById('noticeTypeError');
+                if (!noticeType.value) {
+                    noticeType.classList.add('error');
+                    noticeTypeError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    noticeType.classList.remove('error');
+                    noticeTypeError.style.display = 'none';
+                }
+                
+                const issueDescription = document.getElementById('issueDescription');
+                const issueDescriptionError = document.getElementById('issueDescriptionError');
+                if (!issueDescription.value.trim()) {
+                    issueDescription.classList.add('error');
+                    issueDescriptionError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    issueDescription.classList.remove('error');
+                    issueDescriptionError.style.display = 'none';
+                }
+                
+                // Address validation based on selected type
+                if (currentAddressType === 'same') {
+                    // Validate same address fields
+                    const addressLine1 = document.getElementById('addressLine1');
+                    const addressLine1Error = document.getElementById('addressLine1Error');
+                    if (!addressLine1.value.trim()) {
+                        addressLine1.classList.add('error');
+                        addressLine1Error.style.display = 'block';
+                        isValid = false;
+                    } else {
+                        addressLine1.classList.remove('error');
+                        addressLine1Error.style.display = 'none';
+                    }
+                    
+                    const city = document.getElementById('city');
+                    const cityError = document.getElementById('cityError');
+                    if (!city.value.trim()) {
+                        city.classList.add('error');
+                        cityError.style.display = 'block';
+                        isValid = false;
+                    } else {
+                        city.classList.remove('error');
+                        cityError.style.display = 'none';
+                    }
+                    
+                    const state = document.getElementById('state');
+                    const stateError = document.getElementById('stateError');
+                    if (!state.value.trim()) {
+                        state.classList.add('error');
+                        stateError.style.display = 'block';
+                        isValid = false;
+                    } else {
+                        state.classList.remove('error');
+                        stateError.style.display = 'none';
+                    }
+                    
+                    const pincode = document.getElementById('pincode');
+                    const pincodeError = document.getElementById('pincodeError');
+                    const pincodeRegex = /^\d{6}$/;
+                    if (!pincode.value.trim() || !pincodeRegex.test(pincode.value)) {
+                        pincode.classList.add('error');
+                        pincodeError.style.display = 'block';
+                        isValid = false;
+                    } else {
+                        pincode.classList.remove('error');
+                        pincodeError.style.display = 'none';
+                    }
+                    
+                    const country = document.getElementById('country');
+                    const countryError = document.getElementById('countryError');
+                    if (!country.value.trim()) {
+                        country.classList.add('error');
+                        countryError.style.display = 'block';
+                        isValid = false;
+                    } else {
+                        country.classList.remove('error');
+                        countryError.style.display = 'none';
+                    }
+                } else {
+                    // Validate different address fields
+                    const senderAddressLine1 = document.getElementById('senderAddressLine1');
+                    const senderAddressLine1Error = document.getElementById('senderAddressLine1Error');
+                    if (!senderAddressLine1.value.trim()) {
+                        senderAddressLine1.classList.add('error');
+                        senderAddressLine1Error.style.display = 'block';
+                        isValid = false;
+                    } else {
+                        senderAddressLine1.classList.remove('error');
+                        senderAddressLine1Error.style.display = 'none';
+                    }
+                    
+                    const senderCity = document.getElementById('senderCity');
+                    const senderCityError = document.getElementById('senderCityError');
+                    if (!senderCity.value.trim()) {
+                        senderCity.classList.add('error');
+                        senderCityError.style.display = 'block';
+                        isValid = false;
+                    } else {
+                        senderCity.classList.remove('error');
+                        senderCityError.style.display = 'none';
+                    }
+                    
+                    const senderState = document.getElementById('senderState');
+                    const senderStateError = document.getElementById('senderStateError');
+                    if (!senderState.value.trim()) {
+                        senderState.classList.add('error');
+                        senderStateError.style.display = 'block';
+                        isValid = false;
+                    } else {
+                        senderState.classList.remove('error');
+                        senderStateError.style.display = 'none';
+                    }
+                    
+                    const senderPincode = document.getElementById('senderPincode');
+                    const senderPincodeError = document.getElementById('senderPincodeError');
+                    const pincodeRegex = /^\d{6}$/;
+                    if (!senderPincode.value.trim() || !pincodeRegex.test(senderPincode.value)) {
+                        senderPincode.classList.add('error');
+                        senderPincodeError.style.display = 'block';
+                        isValid = false;
+                    } else {
+                        senderPincode.classList.remove('error');
+                        senderPincodeError.style.display = 'none';
+                    }
+                    
+                    const senderCountry = document.getElementById('senderCountry');
+                    const senderCountryError = document.getElementById('senderCountryError');
+                    if (!senderCountry.value.trim()) {
+                        senderCountry.classList.add('error');
+                        senderCountryError.style.display = 'block';
+                        isValid = false;
+                    } else {
+                        senderCountry.classList.remove('error');
+                        senderCountryError.style.display = 'none';
+                    }
+                    
+                    const recipientName = document.getElementById('recipientName');
+                    const recipientNameError = document.getElementById('recipientNameError');
+                    if (!recipientName.value.trim()) {
+                        recipientName.classList.add('error');
+                        recipientNameError.style.display = 'block';
+                        isValid = false;
+                    } else {
+                        recipientName.classList.remove('error');
+                        recipientNameError.style.display = 'none';
+                    }
+                    
+                    const recipientAddressLine1 = document.getElementById('recipientAddressLine1');
+                    const recipientAddressLine1Error = document.getElementById('recipientAddressLine1Error');
+                    if (!recipientAddressLine1.value.trim()) {
+                        recipientAddressLine1.classList.add('error');
+                        recipientAddressLine1Error.style.display = 'block';
+                        isValid = false;
+                    } else {
+                        recipientAddressLine1.classList.remove('error');
+                        recipientAddressLine1Error.style.display = 'none';
+                    }
+                    
+                    const recipientCity = document.getElementById('recipientCity');
+                    const recipientCityError = document.getElementById('recipientCityError');
+                    if (!recipientCity.value.trim()) {
+                        recipientCity.classList.add('error');
+                        recipientCityError.style.display = 'block';
+                        isValid = false;
+                    } else {
+                        recipientCity.classList.remove('error');
+                        recipientCityError.style.display = 'none';
+                    }
+                    
+                    const recipientState = document.getElementById('recipientState');
+                    const recipientStateError = document.getElementById('recipientStateError');
+                    if (!recipientState.value.trim()) {
+                        recipientState.classList.add('error');
+                        recipientStateError.style.display = 'block';
+                        isValid = false;
+                    } else {
+                        recipientState.classList.remove('error');
+                        recipientStateError.style.display = 'none';
+                    }
+                    
+                    const recipientPincode = document.getElementById('recipientPincode');
+                    const recipientPincodeError = document.getElementById('recipientPincodeError');
+                    if (!recipientPincode.value.trim() || !pincodeRegex.test(recipientPincode.value)) {
+                        recipientPincode.classList.add('error');
+                        recipientPincodeError.style.display = 'block';
+                        isValid = false;
+                    } else {
+                        recipientPincode.classList.remove('error');
+                        recipientPincodeError.style.display = 'none';
+                    }
+                    
+                    const recipientCountry = document.getElementById('recipientCountry');
+                    const recipientCountryError = document.getElementById('recipientCountryError');
+                    if (!recipientCountry.value.trim()) {
+                        recipientCountry.classList.add('error');
+                        recipientCountryError.style.display = 'block';
+                        isValid = false;
+                    } else {
+                        recipientCountry.classList.remove('error');
+                        recipientCountryError.style.display = 'none';
+                    }
+                }
+                
+                return isValid;
+            }
+            
+            // Update progress bar
+            function updateProgress(step) {
+                progressSteps.forEach((stepElement, index) => {
+                    if (index < step) {
+                        stepElement.classList.add('step-completed');
+                        stepElement.classList.remove('step-active');
+                    } else if (index === step) {
+                        stepElement.classList.add('step-active');
+                        stepElement.classList.remove('step-completed');
+                    } else {
+                        stepElement.classList.remove('step-active', 'step-completed');
+                    }
+                });
+            }
+            
+            // Proceed to payment
+            proceedToPaymentBtn.addEventListener('click', function() {
+                if (!validateForm()) {
+                    // Scroll to first error
+                    const firstError = document.querySelector('.error');
+                    if (firstError) {
+                        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                    return;
+                }
+                
+                // Show payment container
+                paymentContainer.style.display = 'block';
+                form.style.display = 'none';
+                
+                // Update progress
+                updateProgress(2);
+                
+                // Scroll to payment section
+                paymentContainer.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Back to form
+            backToFormBtn.addEventListener('click', function() {
+                paymentContainer.style.display = 'none';
+                form.style.display = 'block';
+                
+                // Update progress
+                updateProgress(1);
+                
+                // Scroll to form
+                form.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Payment method selection
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    paymentMethods.forEach(m => m.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    currentPaymentMethod = this.getAttribute('data-method');
+                    
+                    // Show corresponding payment details
+                    document.getElementById('cardDetails').style.display = 'none';
+                    document.getElementById('upiDetails').style.display = 'none';
+                    document.getElementById('netbankingDetails').style.display = 'none';
+                    
+                    document.getElementById(currentPaymentMethod + 'Details').style.display = 'block';
+                });
+            });
+            
+            // Make payment
+            makePaymentBtn.addEventListener('click', function() {
+                // In a real implementation, this would process the payment
+                // For this example, we'll simulate a successful payment
+                
+                // Show loading state
+                makePaymentBtn.innerHTML = '<span class="loading"></span> Processing Payment...';
+                makePaymentBtn.disabled = true;
+                
+                // Simulate payment processing
+                setTimeout(function() {
+                    // Hide payment container and show success message
+                    paymentContainer.style.display = 'none';
+                    paymentSuccess.style.display = 'block';
+                    
+                    // Update progress
+                    updateProgress(3);
+                    
+                    // Reset payment button
+                    makePaymentBtn.innerHTML = '<i class="fas fa-lock"></i> Pay Now ₹499';
+                    makePaymentBtn.disabled = false;
+                    
+                    // Show notification
+                    const notification = document.getElementById('notification');
+                    notification.classList.add('show');
+                    
+                    setTimeout(function() {
+                        notification.classList.remove('show');
+                    }, 5000);
+                    
+                    // Scroll to success message
+                    paymentSuccess.scrollIntoView({ behavior: 'smooth' });
+                }, 2000);
+            });
+            
+            // FAQ functionality
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    // Close all other FAQ items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current FAQ item
+                    item.classList.toggle('active');
+                });
+            });
+            
+            // Form field interactions
+            const formInputs = document.querySelectorAll('.form-control');
+            formInputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    updateProgress(1);
+                });
+                
+                // Real-time validation for some fields
+                if (input.type === 'email') {
+                    input.addEventListener('blur', function() {
+                        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        if (input.value && !emailRegex.test(input.value)) {
+                            input.classList.add('error');
+                            document.getElementById('emailError').style.display = 'block';
+                        }
+                    });
+                }
+                
+                if (input.id === 'phone') {
+                    input.addEventListener('blur', function() {
+                        const phoneRegex = /^\d{10}$/;
+                        if (input.value && !phoneRegex.test(input.value)) {
+                            input.classList.add('error');
+                            document.getElementById('phoneError').style.display = 'block';
+                        }
+                    });
+                }
+                
+                // PIN code validation
+                if (input.id.includes('pincode')) {
+                    input.addEventListener('blur', function() {
+                        const pincodeRegex = /^\d{6}$/;
+                        if (input.value && !pincodeRegex.test(input.value)) {
+                            input.classList.add('error');
+                            const errorId = input.id + 'Error';
+                            document.getElementById(errorId).style.display = 'block';
+                        }
+                    });
+                }
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
